@@ -40,6 +40,7 @@ git merge --abort
 cd "C:\your\folder\path"
 git init
 git remote add origin {repo-name}
+git remote -v
 git branch -M main
 ```
 
@@ -49,8 +50,11 @@ If main branch is `main`:
 
 ```bash
 git add .
+git status
 git commit -m "{msg}"
 git push -u origin main
+git checkout -b develop # begin in new branch
+git push origin develop
 ```
 
 ## Clone repo (and work on)
@@ -65,6 +69,7 @@ code .
 
 ```bash
 git add .
+git status
 git commit -m "{msg}"
 git push origin {branch}
 ```
@@ -94,4 +99,72 @@ pip freeze > requirements.txt # save to file
 
 ```bash
 deactivate
+```
+
+## Dir and file management
+
+Check current dir:
+```bash
+pwd
+```
+
+list file:
+
+```bash
+dir       # Windows CMD / PowerShell
+ls        # Git Bash / Linux / macOS
+ls -la    # Include hidden files
+```
+
+create dirs:
+
+```bash
+mkdir folder-name
+mkdir folder1 folder2
+```
+
+create empty file:
+
+```bash
+type nul > filename.txt       # Windows CMD
+New-Item filename.txt         # PowerShell
+touch filename.txt            # Git Bash / Linux / macOS
+```
+
+del files & folders:
+
+```bash
+del filename.txt              # Windows CMD
+rm filename.txt               # PowerShell / Git Bash / Linux
+rmdir folder-name             # Empty directory
+rmdir /s /q folder-name       # Windows CMD, recursive
+rm -rf folder-name            # Git Bash / Linux / macOS
+```
+
+copy and move files (explanatory)
+
+```bash
+# Copy main.py into backup
+cp main.py backup/
+
+# Copy requirements.txt into docs
+cp requirements.txt docs/
+
+# Move config.py into src
+mv config.py src/
+
+# Rename main.py
+mv main.py app.py
+
+# Copy entire src folder
+cp -r src backup/
+
+# Move docs folder into backup
+mv docs backup/
+```
+
+## check running processes
+
+```bash
+tasklist
 ```
